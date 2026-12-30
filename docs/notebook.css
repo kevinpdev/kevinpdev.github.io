@@ -1,0 +1,132 @@
+/* Notebook posts share the site's article width and typography. */
+.notebook {
+  overflow-x: auto;
+}
+
+.notebook :is(h1, h2, h3, h4, p, ul, ol) {
+  overflow-wrap: anywhere;
+}
+
+/* A Markdown #### immediately after the opening # is the subtitle. */
+.notebook > h1:first-of-type:has(+ h4) {
+  font-size: clamp(1.65rem, 5vw, 2.5rem);
+  line-height: 1.2;
+  text-wrap: balance;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.notebook > h1:first-of-type + h4 {
+  font-size: clamp(1.08rem, 2.8vw, 1.4rem);
+  line-height: 1.45;
+  color: #545d68;
+  text-wrap: balance;
+  margin: 0 0 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.notebook h3 {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 0.3em;
+}
+
+/* Respect narrower figure wrappers in older posts, even on small screens. */
+.notebook > div:has(img) {
+  max-width: 100%;
+}
+
+.notebook img {
+  width: 100%;
+  box-sizing: border-box;
+  /* Blend white pixels in opaque diagrams into the site's light background. */
+  mix-blend-mode: darken;
+  border: none;
+  margin: 1.5rem auto;
+}
+
+.notebook table {
+  background: white;
+  font-size: clamp(13px, 3.6vw, 16px);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.notebook table :is(th, td) {
+  padding: 0.55em clamp(4px, 1.5vw, 14px);
+}
+
+.notebook table th:first-child:nth-last-child(2) {
+  width: 45%;
+}
+
+.notebook table [align="right"] {
+  text-align: right;
+  width: 17%;
+  min-width: 6ch;
+}
+
+.notebook table [align="center"] {
+  text-align: center;
+}
+
+.notebook pre {
+  padding: 10px;
+}
+
+.notebook code {
+  font-family: monospace;
+}
+
+.notebook table code {
+  font-size: 0.9em;
+  padding: 0.1em 0.2em;
+}
+
+.notebook .error {
+  color: red;
+}
+
+.notebook .code-output {
+  max-height: 400px;
+  overflow: auto;
+}
+
+.notebook .code-output:has(.dataframe) {
+  max-height: none;
+}
+
+.notebook .dataframe {
+  font-size: 12.5px;
+  margin: 0 0 0.5rem;
+}
+
+.notebook .dataframe :is(th, td) {
+  padding: 4px 3px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Keep each figure and its caption together, including notebook outputs. */
+.notebook.uniform-figures > :is(table, img, p:has(> img), .code-output:has(table)) {
+  margin-block: 2.5rem;
+}
+
+.notebook.uniform-figures > p > img,
+.notebook.uniform-figures .code-output table {
+  margin-block: 0;
+}
+
+.notebook.uniform-figures > table:has(+ p > small:only-child) {
+  margin-bottom: 0;
+}
+
+.notebook.uniform-figures > table + p:has(> small:only-child) {
+  margin-bottom: 2.5rem;
+}
+
+.notebook.uniform-figures > table + p:has(> small:only-child),
+.notebook.uniform-figures img + small {
+  margin-top: 0.75rem;
+}

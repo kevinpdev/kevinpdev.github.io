@@ -37,6 +37,11 @@ exports.parseNotebook = function (inputPath) {
     // Convert the notebook to HTML
     const htmlContent = parseNotebook(notebook);
 
+    const uniformFigures = notebook.metadata?.personal_site?.uniform_figure_spacing === true;
+    const wrapper = uniformFigures
+      ? '<div class="notebook uniform-figures">'
+      : '<div style="max-width: 900px; overflow-y:auto;overflow-x:hidden;margin:auto;">';
+
     // Wrap the content in a full HTML document with MathJax and Highlight.js configuration
     const fullHtml = `
   <!DOCTYPE html>
@@ -49,7 +54,7 @@ exports.parseNotebook = function (inputPath) {
       <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
       <link rel="stylesheet" href="/style.css">
       <title>Kevin Peterson - Software Engineer</title>
-    <style>
+    ${uniformFigures ? '<link rel="stylesheet" href="/notebook.css">' : `<style>
       pre { background: #f4f4f4; padding: 10px; overflow-x: auto; }
       /* Code input cells are rendered normally */
       pre.code-cell {
@@ -64,7 +69,7 @@ exports.parseNotebook = function (inputPath) {
       .error { color: red; }
       h3 { border-bottom: 1px solid #ddd; padding-bottom: 0.3em; }
       img { max-width: 100%; height: auto; }
-    </style>
+    </style>`}
     <!-- Highlight.js CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/default.min.css">
     <!-- MathJax configuration:
@@ -88,7 +93,7 @@ exports.parseNotebook = function (inputPath) {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
   </head>
   <body>
-  <div style="max-width: 900px; overflow-y:auto;overflow-x:hidden;margin:auto;">
+  ${wrapper}
   <a href="/index.html">..</a><br/>
   ${htmlContent}
   </div>
